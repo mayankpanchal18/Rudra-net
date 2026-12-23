@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#E5E8CE] text-[#1C241D] dark:bg-[#131814] dark:text-[#E5E8CE] transition-colors duration-300;
+  }
+}
+
+/* Dark mode wipe animation via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: dark-wipe 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dark-wipe {
+  from {
+    clip-path: circle(0% at var(--wipe-x, 92%) var(--wipe-y, 4%));
+  }
+  to {
+    clip-path: circle(150% at var(--wipe-x, 92%) var(--wipe-y, 4%));
+  }
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
