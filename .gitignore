@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+.vite/
+
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+
+# Hosting state
+.netlify/
+.vercel/
+*.log
